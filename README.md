@@ -27,7 +27,7 @@ mvn spring-boot:run
 
 ## Prerequisites
 
-* JDK 25 (Kotlin compiles with `jvmTarget` 24)
+* JDK 25 (Kotlin compiles with `jvmTarget` 25)
 * Maven 3.6+
 * Docker / Docker Compose (local infrastructure and integration tests)
 * Git and Git Bash (all commands below are Git Bash)
@@ -41,7 +41,7 @@ Versions are managed in `pom.xml` (`<properties>` and the Spring Boot parent); t
 
 | Area | Technology | Version |
 |---|---|---|
-| Language | Kotlin (`kotlin-maven-plugin`, kapt) on JDK 24 | 2.3.x |
+| Language | Kotlin (`kotlin-maven-plugin`, kapt) on JDK 25 | 2.5.x |
 | Framework | Spring Boot | 4.0.x |
 | Persistence | Spring Data JPA + PostgreSQL, or Spring Data MongoDB | (Boot managed) |
 | Modular monolith | Spring Modulith + JDBC event publication registry (in-process events, no broker) | 2.0.x |

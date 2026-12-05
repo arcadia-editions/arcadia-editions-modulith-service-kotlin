@@ -49,9 +49,9 @@ class AsyncConfiguration(private val taskExecutionProperties: TaskExecutionPrope
 
         override fun submit(task: Runnable): Future<*> = executor.submit(createWrappedRunnable(task))
 
-        override fun <T : Any> submit(task: Callable<T>): Future<T> = executor.submit(createCallable(task))
+        override fun <T> submit(task: Callable<T>): Future<T> = executor.submit(createCallable(task))
 
-        private fun <T : Any> createCallable(task: Callable<T>): Callable<T> = Callable {
+        private fun <T> createCallable(task: Callable<T>): Callable<T> = Callable {
             try {
                 task.call()
             } catch (e: Exception) {

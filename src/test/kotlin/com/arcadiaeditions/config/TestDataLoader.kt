@@ -1,14 +1,13 @@
 package com.arcadiaeditions.config
 
-import com.fasterxml.jackson.core.JsonProcessingException
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+import tools.jackson.core.JacksonException
+import tools.jackson.databind.json.JsonMapper
 import java.io.File
 import java.nio.file.Files
 
 class TestDataLoader(private val jpaManagedTypes: List<Class<*>>) {
 
-    private val objectMapper = ObjectMapper().apply { registerModule(JavaTimeModule()) }
+    private val objectMapper = JsonMapper.builder().build()
 
     fun <T> loadCollectionTestDataAsObjects(collectionClass: Class<T>): List<T> {
         val jsonList = loadCollectionTestDataAsJson(collectionClass)
@@ -32,7 +31,7 @@ class TestDataLoader(private val jpaManagedTypes: List<Class<*>>) {
     fun <T> read(type: Class<T>, json: String): T {
         try {
             return objectMapper.readValue(json, type)
-        } catch (e: JsonProcessingException) {
+        } catch (e: JacksonException) {
             throw RuntimeException("Error reading json test data for ${type.name}", e)
         }
     }
